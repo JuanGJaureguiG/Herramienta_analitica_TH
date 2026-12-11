@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tablero Financiero · UNIMINUTO Sede Tolima-Huila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <!-- ============ BARRA LATERAL ============ -->
+  <aside class="sb" id="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" class="brand-ic" aria-hidden="true">
+        <rect x="6" y="26" width="7" height="14" rx="1.5"/><rect x="17" y="19" width="7" height="21" rx="1.5"/>
+        <rect x="28" y="12" width="7" height="28" rx="1.5"/>
+        <path d="M5 22 L18 11 L27 16 L42 4" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M34 4 H42 V12" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div><b>UNIMINUTO</b><span>Finanzas · Sede Tolima-Huila</span></div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button data-page="resumen" class="active"><i>◎</i>Resumen general</button>
+      <button data-page="ingresos"><i>↗</i>Análisis de ingresos</button>
+      <button data-page="costos"><i>↘</i>Costos de personal</button>
+      <button data-page="personal"><i>☺</i>Personal por CU</button>
+      <button data-page="detalle"><i>☰</i>Detalle de datos</button>
+    </nav>
+
+    <div class="sb-sec">
+      <h4><i>▣</i>Organización</h4>
+      <label class="sb-f"><span>Centro Universitario</span><select id="fCu"></select></label>
+    </div>
+    <div class="sb-sec">
+      <h4><i>◈</i>Cuentas</h4>
+      <label class="sb-f"><span>Categoría de costo</span><select id="fCat"></select></label>
+      <label class="sb-f"><span>Comparar contra</span>
+        <select id="fComp"><option value="ppto">Presupuesto</option><option value="ly">Año anterior</option></select>
+      </label>
+    </div>
+
+    <div class="sb-search">
+      <div class="sb-search-box">
+        <span>⌕</span><input id="fQ" type="search" placeholder="Buscar en el detalle (CU, categoría, mes)…">
+      </div>
+      <button id="btnReset" class="sb-reset">Restablecer filtros</button>
+    </div>
+
+    <div class="sb-foot" id="sbFoot"></div>
+  </aside>
+
+  <!-- ============ CONTENIDO ============ -->
+  <main class="main">
+    <header class="top">
+      <button class="burger" id="burger" aria-label="Menú">☰</button>
+      <div>
+        <h1 id="pageTitle">Resumen general</h1>
+        <div class="crumbs" id="crumbs"></div>
+      </div>
+    </header>
+
+    <section class="filterbar">
+      <div class="fb-card fb-mes">
+        <h3><i class="ic-cal"></i>Seleccionar mes</h3>
+        <div class="chips" id="chipsMes"></div>
+      </div>
+      <div class="fb-card fb-anio">
+        <h3><i class="ic-bar"></i>Seleccionar año</h3>
+        <div class="chips" id="chipsAnio"></div>
+      </div>
+      <div class="fb-card fb-per">
+        <h3><i class="ic-clock"></i>Periodo de comparación</h3>
+        <div class="seg" id="segPer">
+          <button data-per="acum" class="on">Acumulado a la fecha</button>
+          <button data-per="mes">Ejecución del mes</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="view"></div>
+
+    <footer class="foot" id="foot"></footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
