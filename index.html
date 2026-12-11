@@ -29,6 +29,7 @@
       <button data-page="ingresos"><i>↗</i>Análisis de ingresos</button>
       <button data-page="costos"><i>↘</i>Costos de personal</button>
       <button data-page="personal"><i>☺</i>Personal por CU</button>
+      <button data-page="comparativo"><i>⇄</i>Comparativo 2025 vs 2026</button>
       <button data-page="detalle"><i>☰</i>Detalle de datos</button>
     </nav>
 
@@ -39,8 +40,8 @@
     <div class="sb-sec">
       <h4><i>◈</i>Cuentas</h4>
       <label class="sb-f"><span>Categoría de costo</span><select id="fCat"></select></label>
-      <label class="sb-f"><span>Comparar contra</span>
-        <select id="fComp"><option value="ppto">Presupuesto</option><option value="ly">Año anterior</option></select>
+      <label class="sb-f"><span>Cifras de la base</span>
+        <select id="fBase"><option value="acum">Acumuladas</option><option value="mens">Mensuales</option></select>
       </label>
     </div>
 
@@ -66,19 +67,23 @@
 
     <section class="filterbar">
       <div class="fb-card fb-mes">
-        <h3><i class="ic-cal"></i>Seleccionar mes</h3>
+        <h3><i class="ic-cal"></i>Seleccionar meses<span class="mini"><button id="mesTodos">Todos</button><button id="mesUno">Solo uno</button></span></h3>
         <div class="chips" id="chipsMes"></div>
+        <div class="hint" id="mesHint"></div>
       </div>
       <div class="fb-card fb-anio">
         <h3><i class="ic-bar"></i>Seleccionar año</h3>
         <div class="chips" id="chipsAnio"></div>
+        <div class="sub-h">Comparar contra</div>
+        <div class="seg" id="segComp"><button data-c="ppto" class="on">Presupuesto</button><button data-c="ly">Año anterior</button></div>
       </div>
       <div class="fb-card fb-per">
-        <h3><i class="ic-clock"></i>Periodo de comparación</h3>
-        <div class="seg" id="segPer">
-          <button data-per="acum" class="on">Acumulado a la fecha</button>
-          <button data-per="mes">Ejecución del mes</button>
+        <h3><i class="ic-clock"></i>Vista del periodo</h3>
+        <div class="seg" id="segVista">
+          <button data-v="suma">Suma de meses</button>
+          <button data-v="acum" class="on">Acumulado del año</button>
         </div>
+        <div class="hint">“Suma de meses” agrupa los meses elegidos (Abr + May…). “Acumulado” toma enero → mes de corte.</div>
       </div>
     </section>
 

@@ -10,7 +10,10 @@ XLSX = sys.argv[1] if len(sys.argv) > 1 else "Herramienta_Analitica_Financiera_T
 MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio",
          "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
 CUS = ["Ibagué", "Neiva", "Garzón", "Pitalito", "Lérida", "La Dorada", "Planadas", "Staff Rectoría"]
-CONSOLIDADO = "Staff Rectoría"  # en INGRESOS X SEDE esta fila es el total de la sede
+CONSOLIDADO = "Staff Rectoría"
+# Tipo de cifras en la base: "acum" = acumuladas del año (enero → mes); "mens" = mensuales.
+# Es el valor inicial del selector "Cifras de la base" del tablero.
+BASE_TIPO = "acum"  # en INGRESOS X SEDE esta fila es el total de la sede
 
 def hoja(nombre):
     df = pd.read_excel(XLSX, sheet_name=nombre).dropna(how="all")
@@ -53,6 +56,7 @@ data = {
         "cus": [c for c in CUS if any(r["cu"] == c for r in costos)],
         "categorias": sorted({r["cat"] for r in costos}),
         "generado": date.today().isoformat(),
+        "base_tipo": BASE_TIPO,
         "fuente": "Herramienta Analítica Financiera (SAP) — base preliminar",
     },
     "ingresos_total": ing_tot,

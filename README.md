@@ -9,19 +9,22 @@ Tablero de control interactivo de ingresos, costos y gastos de personal y planta
 | Análisis de ingresos | Resumen financiero, tabla mensual con ✓/✗, variación por mes, tendencia real vs año anterior vs presupuesto, ingresos por CU |
 | Costos de personal | Mismo esquema para costos, más desglose por categoría y por CU |
 | Personal por CU | Personal real vs presupuesto vs año anterior y costo mensual por persona |
+| Comparativo 2025 vs 2026 | Mismo periodo en ambos años: ingresos, costos, margen, costos/ingresos y personal; por mes, por CU y por categoría |
 | Detalle de datos | Tabla filtrable, ordenable y con búsqueda; descarga en CSV |
 
 ## Filtros
-- **Superiores:** mes, año y periodo (*Acumulado a la fecha* / *Ejecución del mes*).
-- **Barra lateral:** Centro Universitario, categoría de costo, comparar contra (presupuesto o año anterior) y búsqueda en el detalle.
+- **Meses:** con la vista *Suma de meses* se pueden marcar varios meses para agruparlos (Abr + May, May–Ago, etc.). Con *Acumulado del año* se elige el mes de corte.
+- **Año** y **Comparar contra:** presupuesto o año anterior (2025).
+- **Barra lateral:** Centro Universitario, categoría de costo, tipo de cifras de la base y búsqueda en el detalle.
 - Los gráficos por CU y por categoría también filtran al hacer clic en una barra.
 
 ## Nota sobre los datos
-En la base, cada mes trae el valor **acumulado del año (enero → mes)**. Por eso:
-- *Acumulado a la fecha* muestra el valor del mes seleccionado tal cual.
-- *Ejecución del mes* = acumulado del mes − acumulado del mes anterior (abril, primer mes de la base, no tiene valor mensual).
-- La cantidad de personal no es acumulada.
-- En la hoja `INGRESOS X SEDE`, la fila “Staff Rectoría” es el consolidado de la sede, por lo que no se trata como un CU con ingresos propios.
+- El selector **Cifras de la base** indica cómo vienen los valores del Excel:
+  - *Acumuladas* (valor inicial): cada mes trae el acumulado enero → mes. El valor de un mes = acumulado del mes − acumulado del mes anterior; abril, primer mes de la base, no tiene valor mensual.
+  - *Mensuales*: cada mes trae solo lo de ese mes y se suma directamente.
+- El valor inicial se define en `build_data.py` (`BASE_TIPO`).
+- La cantidad de personal no se suma: al agrupar meses se promedia.
+- En `INGRESOS X SEDE`, la fila “Staff Rectoría” es el consolidado de la sede, por lo que no se trata como un CU con ingresos propios.
 
 ## Archivos
 | Archivo | Función |

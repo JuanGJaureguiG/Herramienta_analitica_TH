@@ -68,6 +68,17 @@ button,select,input{font:inherit}
 .ic-clock{border:2px solid var(--navy);border-radius:50%;position:relative}
 .ic-clock::after{content:"";position:absolute;left:6px;top:2px;width:2px;height:6px;background:var(--navy);box-shadow:2px 4px 0 -0px var(--navy)}
 
+.fb-card h3 .mini{margin-left:auto;display:flex;gap:6px}
+.mini button{font:inherit;font-size:11.5px;font-weight:600;background:#eef3fc;color:var(--navy);border:1px solid #c9d6ee;border-radius:5px;padding:2px 9px;cursor:pointer}
+.mini button:hover{background:var(--navy);color:#fff}
+.hint{font-size:11.5px;color:var(--mute);margin-top:8px;line-height:1.35}
+.sub-h{font-size:12px;font-weight:600;color:var(--navy);margin:10px 0 6px}
+.seg-sm{margin:0 0 10px;flex-wrap:wrap}.seg-sm button{flex:0 0 auto;padding:5px 10px;font-size:12px}
+table.t th.grp{text-align:center;background:#c9dbf8;border-left:2px solid #fff}
+.cmpk{cursor:pointer;transition:.12s}.cmpk:hover{border-color:#9fb7e3}
+.cmpk.act{border:2px solid var(--pri);box-shadow:0 2px 12px rgba(47,124,246,.18)}
+.note.info{background:#eef4ff;border-color:#bcd0f5;color:#1d3a78}
+
 /* ---------- Tarjetas y rejilla ---------- */
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;min-width:0}
 .card h2{font-size:17px;color:var(--navy);font-weight:700;margin-bottom:10px}
@@ -99,9 +110,9 @@ button,select,input{font:inherit}
 /* Tablas */
 .tbl-wrap{overflow:auto}
 table.t{width:100%;border-collapse:collapse;font-size:12.5px}
-table.t th{background:#dce8fb;color:#1c2b4d;font-weight:600;text-align:right;padding:7px 8px;white-space:nowrap;position:sticky;top:0;z-index:1}
+table.t th{background:#dce8fb;color:#1c2b4d;font-weight:600;text-align:right;padding:7px 6px;white-space:nowrap;position:sticky;top:0;z-index:1}
 table.t th:first-child,table.t td:first-child{text-align:left}
-table.t td{padding:6px 8px;text-align:right;border-bottom:1px solid #eef1f6;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.t td{padding:6px 6px;text-align:right;border-bottom:1px solid #eef1f6;white-space:nowrap;font-variant-numeric:tabular-nums}
 table.t tr.sel td{background:#fff6e6}
 table.t tr.dim td{color:#9aa6bb}
 table.t tr.tot td{font-weight:700;border-top:2px solid #1c2b4d;border-bottom:0}
